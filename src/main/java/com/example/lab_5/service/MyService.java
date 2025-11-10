@@ -3,6 +3,8 @@ package com.example.lab_5.service;
 import com.example.lab_5.entity.*;
 import com.example.lab_5.repository.*;
 import org.springframework.stereotype.Service;
+import com.example.lab_5.dto.CourseDTO;
+import java.util.stream.Collectors;
 
 import java.util.List;
 
@@ -68,4 +70,40 @@ public class MyService {
     public List<Operator> getOperatorsByIds(List<Long> ids) {
         return operatorRepository.findAllById(ids);
     }
+    public void deleteCourse(Long id) {
+        courseRepository.deleteById(id);
+    }
+    public void deleteOperator(Long id) {
+        operatorRepository.deleteById(id);
+    }
+
+
+    public List<CourseDTO> getAllCoursesDto() {
+        return courseRepository.findAll()
+                .stream()
+                .map(CourseDTO::toDto)
+                .collect(Collectors.toList());
+    }
+
+    public CourseDTO getCourseDtoById(Long id) {
+        return courseRepository.findById(id)
+                .map(CourseDTO::toDto)
+                .orElse(null);
+    }
+
+    public CourseDTO saveCourseDto(CourseDTO dto) {
+        Course course = CourseDTO.toEntity(dto);
+        Course saved = courseRepository.save(course);
+        return CourseDTO.toDto(saved);
+    }
+
+    public CourseDTO updateCourseDto(Long id, CourseDTO dto) {
+        Course existing = courseRepository.findById(id).orElseThrow();
+        existing.setName(dto.getName());
+        existing.setDescription(dto.getDescription());
+        existing.setPrice(dto.getPrice());
+        return CourseDTO.toDto(courseRepository.save(existing));
+    }
+
+
 }

@@ -22,6 +22,11 @@ public class RequestRestController {
         return service.getAllRequests();
     }
 
+    @GetMapping(params = "handled")
+    public List<Request> getRequestsByHandled(@RequestParam boolean handled) {
+        return service.getRequestsByHandled(handled);
+    }
+
     @GetMapping("/{id}")
     public Request getRequestById(@PathVariable Long id) {
         return service.getRequestById(id);
@@ -45,11 +50,15 @@ public class RequestRestController {
             existing.setCommentary(updatedRequest.getCommentary());
             existing.setPhone(updatedRequest.getPhone());
             existing.setHandled(updatedRequest.isHandled());
-            existing.setCourse(updatedRequest.getCourse());
+            if (updatedRequest.getCourse() != null && updatedRequest.getCourse().getId() != null) {
+                Course course = service.getCourseById(updatedRequest.getCourse().getId());
+                existing.setCourse(course);
+            }
             service.saveRequest(existing);
         }
         return existing;
     }
+
 
     @DeleteMapping("/{id}")
     public String deleteRequest(@PathVariable Long id) {

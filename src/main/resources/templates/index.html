@@ -55,7 +55,8 @@
 
                 <p>
                     <b>Course:</b>
-                    <span class="text-primary" th:text="${req.course.name}"></span>
+                    <span class="text-primary"
+                          th:text="${req.course != null ? req.course.name : 'No course'}"></span>
                 </p>
 
 

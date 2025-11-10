@@ -22,6 +22,11 @@ public class OperatorRestController {
         return service.getAllOperators();
     }
 
+    @GetMapping("/{id}")
+    public Operator getOperatorById(@PathVariable Long id) {
+        return service.getOperatorById(id);
+    }
+
     @PostMapping
     public Operator addOperator(@RequestBody Operator operator) {
         service.saveOperator(operator);
@@ -43,4 +48,24 @@ public class OperatorRestController {
         }
         return request;
     }
+    @PutMapping("/{id}")
+    public Operator updateOperator(@PathVariable Long id, @RequestBody Operator updatedOperator) {
+        Operator existing = service.getOperatorById(id);
+        if (existing != null) {
+            existing.setName(updatedOperator.getName());
+            existing.setSurname(updatedOperator.getSurname());
+            existing.setDepartment(updatedOperator.getDepartment());
+            service.saveOperator(existing);
+            return existing;
+        } else {
+            throw new RuntimeException("Operator not found with ID: " + id);
+        }
+    }
+
+    @DeleteMapping("/{id}")
+    public String deleteOperator(@PathVariable Long id) {
+        service.deleteOperator(id);
+        return "Operator deleted successfully (ID: " + id + ")";
+    }
+
 }

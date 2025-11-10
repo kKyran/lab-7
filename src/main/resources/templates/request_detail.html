@@ -73,7 +73,9 @@
 
         <div class="mb-3">
             <label class="form-label">Course :</label>
-            <input type="text" class="form-control" th:value="${request.course.name}" readonly>
+            <input type="text" class="form-control"
+                   th:value="${request.course != null ? request.course.name : 'No course selected'}"
+                   readonly>
         </div>
 
         <div class="mb-3">
